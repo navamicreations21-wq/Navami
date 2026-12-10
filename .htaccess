@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Pass Authorization header through
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+
+# If this Git repository is deployed directly into Hostinger's public_html folder,
+# protect source/internal files and route web traffic cleanly into public_html/
+RewriteRule ^(server|client|scripts|\.git)(/|$) - [F,L]
+RewriteRule ^(package\.json|package-lock\.json|\.env.*|README\.md|HOSTINGER_DEPLOY\.md|hostinger-public_html\.zip)$ - [F,L]
+
+RewriteCond %{REQUEST_URI} !^/public_html/
+RewriteRule ^(.*)$ public_html/$1 [L]

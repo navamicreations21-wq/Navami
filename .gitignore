@@ -1,0 +1,28 @@
+# Dependencies & Env
+node_modules/
+client/node_modules/
+server/node_modules/
+.env
+.env.local
+
+# Local build & packaging artifacts
+client/dist/
+hostinger-public_html.zip
+
+# Runtime Databases & User Uploads
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal
+server/uploads/*
+!server/uploads/.gitkeep
+
+public_html/api/data/*.db
+public_html/api/data/*.db-shm
+public_html/api/data/*.db-wal
+public_html/api/uploads/*
+!public_html/api/uploads/.htaccess
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log

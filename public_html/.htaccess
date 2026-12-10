@@ -1,0 +1,26 @@
+Options -Indexes
+RewriteEngine On
+
+# Pass Authorization header to PHP on Hostinger Apache / LiteSpeed
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+
+# Block direct web access to database & config files
+RewriteRule ^api/(data|config\.php|db\.php) - [F,L]
+
+# Prevent rewrite loop on API entrypoint
+RewriteRule ^api/index\.php$ - [L]
+
+# Route /api/* requests to PHP API router
+RewriteRule ^api/(.*)$ api/index.php?route=$1 [QSA,L]
+
+# Serve uploaded product photos from api/uploads
+RewriteRule ^uploads/(.*)$ api/uploads/$1 [L]
+
+# Serve existing static files directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# SPA fallback to index.html
+RewriteRule ^ index.html [L]

@@ -1,0 +1,13 @@
+{
+  "name": "navami-satva-root",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Navami Satva — Pure Organic Pooja Essentials & Sacred Gifting Storefront + Admin Backend",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "build": "npm --prefix client run build",
+    "build:hostinger": "node scripts/build-hostinger.js",
+    "start": "node server/index.js"
+  }
+}
