@@ -20,6 +20,8 @@ import { createAdminToken, requireAdmin, verifyAdminPassword } from './auth.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const uploadsDir = path.join(__dirname, 'uploads');
 const clientDistDir = path.join(__dirname, '..', 'client', 'dist');
+const publicHtmlDir = path.join(__dirname, '..', 'public_html');
+const staticDir = fs.existsSync(clientDistDir) ? clientDistDir : publicHtmlDir;
 fs.mkdirSync(uploadsDir, { recursive: true });
 
 initDatabase();
@@ -754,12 +756,18 @@ app.put('/api/admin/settings', requireAdmin, (req, res) => {
   res.json({ saved: true, publicSettings: getPublicSettings() });
 });
 
-// Serve built React app in production
-if (fs.existsSync(clientDistDir)) {
-  app.use(express.static(clientDistDir));
+// Serve built React app in production (client/dist or prebuilt public_html)
+if (fs.existsSync(staticDir)) {
+  app.use((req, res, next) => {
+    if (req.path.startsWith('/api/') || req.path.includes('.htaccess') || req.path.endsWith('.php')) {
+      return res.status(404).end();
+    }
+    next();
+  });
+  app.use(express.static(staticDir));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) return next();
-    res.sendFile(path.join(clientDistDir, 'index.html'));
+    res.sendFile(path.join(staticDir, 'index.html'));
   });
 }
 

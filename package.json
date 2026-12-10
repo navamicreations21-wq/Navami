@@ -6,8 +6,15 @@
   "description": "Navami Satva — Pure Organic Pooja Essentials & Sacred Gifting Storefront + Admin Backend",
   "scripts": {
     "dev": "node scripts/dev.js",
-    "build": "npm --prefix client run build",
+    "build": "node scripts/ensure-build.js",
+    "build:client": "npm --prefix client run build",
     "build:hostinger": "node scripts/build-hostinger.js",
     "start": "node server/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
   }
 }
