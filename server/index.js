@@ -765,8 +765,10 @@ if (fs.existsSync(staticDir)) {
     next();
   });
   app.use(express.static(staticDir));
-  app.get('*', (req, res, next) => {
-    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) return next();
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' || req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+      return next();
+    }
     res.sendFile(path.join(staticDir, 'index.html'));
   });
 }
